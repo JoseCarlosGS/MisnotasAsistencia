@@ -1,21 +1,9 @@
 version: '3.8'
 
 services:
-  mongodb:
-    image: mongo:7
-    container_name: notes-mongo
-    restart: always
-    ports:
-      - "27017:27017"
-    environment:
-      MONGO_INITDB_DATABASE: notes_attendance_db
-    volumes:
-      - mongo_data:/data/db
-    networks:
-      - notes-network
-
   app:
     build: .
+    image: josecarlosgs/notes-service:latest
     container_name: notes-service
     restart: always
     ports:
@@ -23,14 +11,10 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4000
-      - MONGODB_URI=mongodb://mongodb:27017/notes_attendance_db
-    depends_on:
-      - mongodb
+    env_file:
+      - .env
     networks:
       - notes-network
-
-volumes:
-  mongo_data:
 
 networks:
   notes-network:
